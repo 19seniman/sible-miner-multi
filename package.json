@@ -1,0 +1,23 @@
+{
+  "name": "sible-miner-multi",
+  "version": "1.0.0",
+  "description": "sible.network multi-account wrapper — satu file env per akun, stagger, proxy opsional",
+  "type": "module",
+  "bin": {
+    "sible-multi": "./sible-multi.js"
+  },
+  "scripts": {
+    "start": "node sible-multi.js",
+    "list": "node sible-multi.js list",
+    "summary": "node sible-multi.js summary"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "author": "19Seniman",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/19seniman/sible-miner-multi.git"
+  }
+}
