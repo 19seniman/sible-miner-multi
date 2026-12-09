@@ -8,7 +8,7 @@ akun sekaligus: satu file env per akun, dijalankan berurutan dengan jeda, proxy 
 │  S I B L E   multi-account                   │
 │  project  sible.network · lim.js             │
 │  author   19Seniman                          │
-│  build    v1.0.0                             │
+│  build    v1.0.1                             │
 └──────────────────────────────────────────────┘
 ```
 
@@ -106,7 +106,10 @@ dengan pesan jelas, bukan diam-diam lewat IP langsung.
 ## Catatan
 
 - `accounts.json`, `state/`, dan `.env` sudah di `.gitignore` — kredensial dan token tidak ikut ter-commit.
-- `lim.js` punya jeda internal 4 detik antar request tulis (`SIBLE_MIN_GAP_MS`); stagger 15 detik membuat
-  akun tidak saling menimpa ritme.
+- Kuota harian `lim.js` (ad/claim/start) dan lock proses **dipisah per akun**: wrapper menulis
+  `state/<nama>.state.json` dan `state/<nama>.lock` lewat `SIBLE_STATE_FILE` / `SIBLE_LOCK_FILE`.
+  Tanpa ini semua akun berbagi satu kuota dan satu lock karena `lim.js` menurunkannya dari folder `.env`.
+- `lim.js` punya jeda internal 4 detik antar request tulis (`SIBLE_MIN_GAP_MS`) dengan jitter ±25%
+  (`SIBLE_JITTER_PCT`); stagger 15 detik (±30%) membuat akun tidak saling menimpa ritme.
 - IP publik tetap sama bila semua akun jalan dari satu jaringan. Proxy hanya mengubah lapisan itu.
 - MIT License.

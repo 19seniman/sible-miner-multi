@@ -15,7 +15,7 @@ import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 
 /* ─────────────────────────── argumen ─────────────────────────── */
 const argv = process.argv.slice(2);
@@ -187,6 +187,10 @@ function sanitize(args) {
 function runAccount(def, args, { inherit = false } = {}) {
   const file = materialize(def);
   const env = { ...process.env, SIBLE_ENV_FILE: file };
+  // lim.js menurunkan state/lock dari dirname(ENV_FILE); tanpa override semua akun
+  // akan berbagi satu kuota harian + satu lock. Paksa per akun.
+  env.SIBLE_STATE_FILE = path.join(STATE_DIR, `${def.name}.state.json`);
+  env.SIBLE_LOCK_FILE = path.join(STATE_DIR, `${def.name}.lock`);
   if (def.proxy) {
     env.HTTP_PROXY = def.proxy;
     env.HTTPS_PROXY = def.proxy;

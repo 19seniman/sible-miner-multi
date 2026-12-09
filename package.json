@@ -1,6 +1,6 @@
 {
   "name": "sible-miner-multi",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "sible.network multi-account wrapper — satu file env per akun, stagger, proxy opsional",
   "type": "module",
   "bin": {
